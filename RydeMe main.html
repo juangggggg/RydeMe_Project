@@ -1,0 +1,121 @@
+<!--
+==================== COMMENTING RULES ====================
+
+All programmers must follow this commenting format when
+adding, editing, or updating code.
+
+FORMAT:
+
+
+    by: [Your Name]
+
+    Description:
+    [Explain the purpose or function of this section.]
+
+    Notes:
+    [Add important information, reminders, or future plans.]
+
+
+RULES:
+
+Always include your name using "by:".
+
+Briefly explain what the code or section does.
+
+Add notes when necessary, especially for unfinished features.
+
+Keep comments simple, clear, and understandable.
+
+Update comments whenever the code's purpose changes.
+
+Follow the same format throughout the project.
+
+IMPORTANT:
+All programmers must follow this commenting format to
+maintain consistency, readability, and easier collaboration.
+
+Happy coding, guys!
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RydeMe</title>
+    <link rel="stylesheet" href="rydestyle.css">
+</head>
+<body>
+        <!--
+        BY: Juan
+        
+        =============================== ATTENCION! ==================================
+
+        This part is basically the face of the website for now
+        
+        note: all features you will add should be compatible or useful in the future.
+
+        happy coding guys!
+        
+        -->
+        <nav class="navbruh">
+
+
+
+            <!--
+            by: juan
+
+            Logo is still gonna be configured but for now basic letters
+            -->
+            
+            
+            <div class="letbar">
+
+                <button class="menu-btn" onclick="toggleMenu()">
+                ☰
+            </button>
+
+            <h1><span>Ryde</span>.me</h1>
+            <!-- 
+            by: juan
+
+            these are top parts, like the menu and nav
+            
+            -menudrop
+            -mainlinks
+            
+            -->
+            <div class="MenuDrop">
+                <a href="#">Home</a>
+                <a href="#">About Rydeme</a>
+                <a href="#">Services</a>
+                <a href="#">Contacts</a>
+            </div>
+        </div>
+
+                <div class="mainLinks">
+                    <a href="#">⌕</a>
+                    <a href="#">BOOKING</a>
+                    <a href="#">DOWNLOAD APP</a>
+                    <a href="#">HELP</a>
+                </div>
+
+            
+        </nav>
+
+
+
+        <!--
+        by: juan
+        Script for hte dropdown menu
+        -->
+        <script>
+            function toggleMenu(){
+                document.getElementById("menuDrop")
+                .classList.toggle("show");
+            }
+        </script>
+
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+        /*
+        BY: Juan
+        
+        =============================== ATTENCION! ==================================
+
+        note: all features you will add should be compatible or useful in the future.
+        
+        This is the CSS part, Please put a comment on where you IMplemented.
+        
+        happy coding guys!
+        */
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #252525;
+}
+
+.navbruh {
+    height: 57px;
+    width: 100%;
+    background: #252525;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 15px;
+}
+
+.letbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    position: relative;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.letbar h1 {
+    color: white;
+    font-size: 28px;
+}
+
+.letbar h1 span {
+    color: red;
+}
+
+.MenuDrop {
+    display: none;
+
+    position: absolute;
+    top: 42px;
+    left: 0;
+
+    width: 180px;
+    background: #252525;
+    z-index: 100;
+}
+
+.MenuDrop a {
+    display: block;
+    padding: 15px;
+
+    color: white;
+    text-decoration: none;
+}
+
+.MenuDrop a:hover {
+    background: #444;
+}
+
+.MenuDrop.show {
+    display: block;
+}
+
+.mainLinks {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.mainLinks a {
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.mainLinks a:hover {
+    color: red;
+}
