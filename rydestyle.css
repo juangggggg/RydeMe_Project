@@ -2,25 +2,26 @@
 by: vuieee
 
 Description:
-Styles the Cebu City Habal2 canary, its custom illustrations, and Quickshell-style sliding panels.
+Styles the Cebu City Habal2 canary, pastel white Quickshell shell, and spring-animated panels.
 
 Notes:
-Uses a native system sans-serif stack for legibility; no webfont download is required.
+Uses Plus Jakarta Sans + Inter for clean Grab-style geometric typography.
 */
 :root {
+    interpolate-size: allow-keywords;
     --ink: #191a18;
-    --paper: #e0dad0;
+    --paper: #f6f4ef;
     --white: #fff;
     --red: #df3038;
-    --green: #43855d;
-    --muted: #5a5c56;
-    --line: rgba(25, 26, 24, 0.16);
+    --green: #008846;
+    --muted: #5d5f59;
+    --line: rgba(25, 26, 24, 0.12);
     --frame-inset: 12px;
     --panel-edge-radius: 24px;
-    --panel-inset-y: clamp(88px, 12.5vh, 120px);
     --sidebar-width: 82px;
     --slide-duration: 320ms;
     --ease-quickshell: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.38, 0.64, 1);
 }
 
 * {
@@ -50,7 +51,7 @@ body {
     overflow: hidden;
     color: var(--ink);
     background: var(--paper);
-    font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -75,10 +76,10 @@ button {
 by: vuieee
 
 Description:
-Builds the full-height Quickshell left rail with the scooter image mark and four section icon buttons.
+Builds the full-height pastel white left rail with the scooter image mark and four section icon buttons.
 
 Notes:
-Solid --paper background with no shadow or border keeps the open panel visually seamless with the rail.
+Uses the exact same solid --paper surface as the panel for a completely seamless connection.
 */
 .topbar {
     position: fixed;
@@ -118,7 +119,7 @@ Solid --paper background with no shadow or border keeps the open panel visually 
 .brand-name {
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: -0.3px;
+    letter-spacing: -0.02em;
 }
 
 .brand-name span {
@@ -140,7 +141,7 @@ Solid --paper background with no shadow or border keeps the open panel visually 
 }
 
 .scrollbar-overlay.is-visible {
-    background: rgba(25, 26, 24, 0.12);
+    background: rgba(25, 26, 24, 0.08);
     opacity: 1;
     pointer-events: auto;
 }
@@ -152,17 +153,17 @@ Solid --paper background with no shadow or border keeps the open panel visually 
     width: 3px;
     min-height: 26px;
     border-radius: 5px;
-    background: rgba(223, 48, 56, 0.68);
+    background: rgba(25, 26, 24, 0.35);
     cursor: grab;
 }
 
-.scrollbar-overlay.is-dragging .scrollbar-thumb {
-    background: var(--red);
-    cursor: grabbing;
+.scrollbar-overlay.is-dragging .scrollbar-thumb,
+.scrollbar-overlay.is-visible:hover .scrollbar-thumb {
+    background: rgba(25, 26, 24, 0.58);
 }
 
-.scrollbar-overlay.is-visible:hover .scrollbar-thumb {
-    background: var(--red);
+.scrollbar-overlay.is-dragging .scrollbar-thumb {
+    cursor: grabbing;
 }
 
 .section-nav {
@@ -179,27 +180,24 @@ Solid --paper background with no shadow or border keeps the open panel visually 
     display: grid;
     place-items: center;
     border: 0;
-    border-radius: 15px;
+    border-radius: 14px;
     background: transparent;
-    transition: background-color 200ms var(--ease-quickshell), transform 180ms var(--ease-quickshell), box-shadow 200ms var(--ease-quickshell);
+    transition: background-color 220ms var(--ease-bounce), transform 220ms var(--ease-bounce), box-shadow 220ms var(--ease-quickshell);
 }
 
 .nav-icon:hover {
-    background: rgba(25, 26, 24, 0.09);
+    background: rgba(25, 26, 24, 0.08);
+    transform: scale(1.05);
 }
 
 .nav-icon:active {
-    transform: scale(0.94);
-}
-
-.nav-icon svg {
-    width: 32px;
-    height: 32px;
+    transform: scale(0.92);
 }
 
 .nav-icon iconify-icon {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
+    font-size: 21px;
     color: var(--ink);
 }
 
@@ -212,22 +210,13 @@ Solid --paper background with no shadow or border keeps the open panel visually 
     color: white;
 }
 
-.nav-icon.active .nav-bg {
-    fill: rgba(255, 255, 255, 0.12);
+body.panels-hidden .nav-icon.active {
+    background: rgba(25, 26, 24, 0.1);
+    box-shadow: none;
 }
 
-.nav-icon.active svg path,
-.nav-icon.active svg circle:not(.nav-bg) {
-    stroke: #fff;
-}
-
-.nav-icon.active .nav-bg {
-    stroke: none;
-}
-
-.nav-icon.active svg path[fill]:not([fill="none"]),
-.nav-icon.active svg circle[fill]:not([fill="none"]):not(.nav-bg) {
-    fill: #fff;
+body.panels-hidden .nav-icon.active iconify-icon {
+    color: var(--ink);
 }
 
 .top-actions {
@@ -247,43 +236,44 @@ Solid --paper background with no shadow or border keeps the open panel visually 
     justify-content: center;
     border: 0;
     border-radius: 12px;
+    color: var(--ink);
     background: transparent;
-    transition: background-color 180ms var(--ease-quickshell), transform 160ms var(--ease-quickshell);
+    transition: background-color 180ms var(--ease-quickshell), transform 180ms var(--ease-bounce);
 }
 
 .help-button:hover,
 .profile-button:hover {
     background: rgba(25, 26, 24, 0.08);
+    transform: scale(1.05);
 }
 
 .help-button {
     padding: 0;
-    color: var(--ink);
     font-size: 13px;
     font-weight: 700;
 }
 
-.help-button svg,
 .help-button iconify-icon {
-    width: 21px;
-    height: 21px;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
 }
 
 .help-button span {
     display: none;
 }
 
-.profile-button svg,
 .profile-button iconify-icon {
-    width: 30px;
-    height: 30px;
+    width: 22px;
+    height: 22px;
+    font-size: 22px;
 }
 
 /*
 by: vuieee
 
 Description:
-Creates the inset, rounded interactive OSM map stage inside the shell frame behind the sliding panel.
+Creates the inset, rounded interactive OSM map stage inside the pastel white shell frame.
 
 Notes:
 The initial map coordinates are hardcoded to Cebu City; map clicks create a
@@ -292,6 +282,8 @@ demonstration pin, not a geocoded destination.
 .experience {
     position: relative;
     height: 100vh;
+    display: flex;
+    align-items: center;
     padding: 0;
     background: var(--paper);
 }
@@ -314,7 +306,7 @@ demonstration pin, not a geocoded destination.
     z-index: 450;
     inset: 0;
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(25, 26, 24, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(25, 26, 24, 0.11);
     pointer-events: none;
 }
 
@@ -332,7 +324,7 @@ demonstration pin, not a geocoded destination.
 }
 
 .map-canvas .leaflet-tile-pane {
-    filter: saturate(0.75) sepia(0.05) brightness(1.01);
+    filter: saturate(0.75) sepia(0.04) brightness(1.01);
 }
 
 .map-canvas .leaflet-control-attribution {
@@ -343,12 +335,19 @@ demonstration pin, not a geocoded destination.
 .map-canvas .leaflet-control-zoom {
     overflow: hidden;
     border: 0;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(25, 26, 24, 0.18);
+    border-radius: 10px;
+    background: var(--paper);
+    box-shadow: 0 4px 16px rgba(25, 26, 24, 0.14);
 }
 
 .map-canvas .leaflet-control-zoom a {
     color: var(--ink);
+    background: transparent;
+    border-bottom-color: rgba(25, 26, 24, 0.1);
+}
+
+.map-canvas .leaflet-control-zoom a:hover {
+    background: rgba(25, 26, 24, 0.06);
 }
 
 .map-canvas.pin-mode {
@@ -356,8 +355,8 @@ demonstration pin, not a geocoded destination.
 }
 
 .map-motorcycle {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
     border: 3px solid white;
@@ -367,41 +366,65 @@ demonstration pin, not a geocoded destination.
     transform: rotate(-45deg);
 }
 
-.map-motorcycle svg {
-    width: 30px;
-    height: 30px;
+.map-motorcycle svg,
+.map-motorcycle iconify-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+    color: #fff;
     transform: rotate(45deg);
 }
 
-.map-motorcycle iconify-icon {
-    width: 30px;
-    height: 30px;
-}
-
-.map-motorcycle path {
-    fill: none;
-    stroke: white;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 .map-destination {
-    width: 36px;
-    height: 44px;
+    position: relative;
+    width: 44px;
+    height: 52px;
+    display: grid;
+    place-items: center;
 }
 
-.map-destination svg {
-    width: 36px;
-    height: 44px;
+.map-destination::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(223, 48, 56, 0.85);
+    border-radius: 50%;
+    background: rgba(223, 48, 56, 0.28);
+    transform: translate(-50%, 50%) scale(0.6);
+    animation: destination-pulse 1.8s ease-out infinite;
+    pointer-events: none;
 }
 
+.map-destination svg,
 .map-destination iconify-icon {
-    width: 36px;
-    height: 44px;
+    position: relative;
+    z-index: 2;
+    width: 44px;
+    height: 52px;
+    font-size: 44px;
     color: var(--red);
-    filter: drop-shadow(0 3px 4px rgba(25, 26, 24, 0.22));
-    animation: pin-arrive 260ms var(--ease-quickshell) both;
+    filter:
+        drop-shadow(0 2px 0 #fff)
+        drop-shadow(0 -2px 0 #fff)
+        drop-shadow(2px 0 0 #fff)
+        drop-shadow(-2px 0 0 #fff)
+        drop-shadow(0 8px 16px rgba(25, 26, 24, 0.45));
+    animation: pin-arrive 340ms var(--ease-bounce) both;
+}
+
+@keyframes destination-pulse {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, 50%) scale(0.55);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, 50%) scale(2.15);
+    }
 }
 
 .animated-road-route {
@@ -422,7 +445,7 @@ demonstration pin, not a geocoded destination.
 @keyframes pin-arrive {
     from {
         opacity: 0;
-        transform: translateY(-10px) scale(0.86);
+        transform: translateY(-12px) scale(0.82);
     }
 
     to {
@@ -434,60 +457,63 @@ demonstration pin, not a geocoded destination.
 .area-badge {
     position: absolute;
     z-index: 500;
-    top: 24px;
-    right: 28px;
+    top: 18px;
+    right: 20px;
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 10px 16px 10px 10px;
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
     border: 1px solid rgba(25, 26, 24, 0.1);
     border-radius: 40px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 10px 28px rgba(25, 26, 24, 0.14);
+    background: var(--paper);
+    box-shadow: 0 8px 24px rgba(25, 26, 24, 0.12);
 }
 
 .area-symbol {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #e8f1e9;
+    color: var(--green);
+    background: rgba(0, 136, 70, 0.12);
 }
 
-.area-symbol svg,
 .area-symbol iconify-icon {
-    width: 27px;
-    height: 27px;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
 }
 
 .area-badge > span:last-child {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 
 .area-badge small {
     color: var(--muted);
     font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
 }
 
 .area-badge strong {
     font-size: 13px;
+    font-weight: 700;
 }
 
 .map-hint {
     position: absolute;
     z-index: 500;
-    right: 28px;
-    bottom: 25px;
-    padding: 10px 14px;
+    right: 18px;
+    bottom: 24px;
+    padding: 9px 14px;
+    border: 1px solid rgba(25, 26, 24, 0.1);
     border-radius: 24px;
-    color: #4a4c46;
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 5px 16px rgba(25, 26, 24, 0.12);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 0 5px 16px rgba(25, 26, 24, 0.11);
     font-size: 11px;
     font-weight: 600;
     pointer-events: none;
@@ -497,27 +523,25 @@ demonstration pin, not a geocoded destination.
 by: vuieee
 
 Description:
-Seamlessly connects the section drawer to the left rail with Quickshell-style concave corner fillets.
+Seamlessly connects the pastel white drawer to the left rail and hides behind the rail on toggle.
 
 Notes:
 The panel transition duration is shared with SLIDE_MS in app.js.
 */
 .panel-stack {
-    position: absolute;
+    position: relative;
     z-index: 10;
-    top: var(--panel-inset-y);
-    bottom: var(--panel-inset-y);
-    left: calc(var(--sidebar-width) - 1px);
-    width: min(460px, 42vw);
-    min-width: 360px;
+    margin-left: calc(var(--sidebar-width) - 1px);
+    width: min(440px, 40vw);
+    min-width: 340px;
     overflow: visible;
     border: 0;
     border-radius: 0 var(--panel-edge-radius) var(--panel-edge-radius) 0;
     background: var(--paper);
     box-shadow: none;
     filter:
-        drop-shadow(1px 0 0 rgba(25, 26, 24, 0.12))
-        drop-shadow(8px 4px 22px rgba(25, 26, 24, 0.18));
+        drop-shadow(1px 0 0 rgba(25, 26, 24, 0.1))
+        drop-shadow(10px 4px 22px rgba(25, 26, 24, 0.14));
     transform: translate3d(0, 0, 0);
     transform-origin: left center;
     will-change: transform;
@@ -531,24 +555,35 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     left: 0;
     width: calc(var(--panel-edge-radius) + 1px);
     height: calc(var(--panel-edge-radius) + 1px);
+    background: var(--paper);
     pointer-events: none;
 }
 
 .panel-stack::before {
     top: calc(var(--panel-edge-radius) * -1);
-    background: radial-gradient(
+    -webkit-mask: radial-gradient(
         circle at 100% 0,
         transparent var(--panel-edge-radius),
-        var(--paper) calc(var(--panel-edge-radius) + 0.5px)
+        #000 calc(var(--panel-edge-radius) + 0.5px)
+    );
+    mask: radial-gradient(
+        circle at 100% 0,
+        transparent var(--panel-edge-radius),
+        #000 calc(var(--panel-edge-radius) + 0.5px)
     );
 }
 
 .panel-stack::after {
     bottom: calc(var(--panel-edge-radius) * -1);
-    background: radial-gradient(
+    -webkit-mask: radial-gradient(
         circle at 100% 100%,
         transparent var(--panel-edge-radius),
-        var(--paper) calc(var(--panel-edge-radius) + 0.5px)
+        #000 calc(var(--panel-edge-radius) + 0.5px)
+    );
+    mask: radial-gradient(
+        circle at 100% 100%,
+        transparent var(--panel-edge-radius),
+        #000 calc(var(--panel-edge-radius) + 0.5px)
     );
 }
 
@@ -557,114 +592,191 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     pointer-events: none;
 }
 
+.panel-hide-button {
+    position: absolute;
+    z-index: 20;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(25, 26, 24, 0.1);
+    border-radius: 10px;
+    color: var(--ink);
+    background: var(--white);
+    box-shadow: 0 2px 6px rgba(25, 26, 24, 0.06);
+    transition: background-color 180ms var(--ease-quickshell), transform 220ms var(--ease-bounce);
+}
+
+.panel-hide-button:hover {
+    background: #efece5;
+    transform: scale(1.06);
+}
+
+.panel-hide-button:active {
+    transform: scale(0.92);
+}
+
+.panel-hide-button iconify-icon {
+    width: 17px;
+    height: 17px;
+    font-size: 17px;
+}
+
 .content-panel {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    left: 0;
     display: flex;
     align-items: flex-start;
     border-radius: 0 var(--panel-edge-radius) var(--panel-edge-radius) 0;
     visibility: hidden;
     opacity: 0;
-    transform: translate3d(-8px, 0, 0);
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    transform: translate3d(-8px, 0, 0) scale(0.985);
+    overflow: hidden;
+    pointer-events: none;
     transition:
         opacity 220ms var(--ease-quickshell),
-        transform 280ms var(--ease-quickshell),
-        visibility 0s 280ms;
+        transform 300ms var(--ease-bounce),
+        visibility 0s 300ms;
 }
 
 .content-panel.active {
+    position: relative;
+    max-height: calc(100vh - (var(--frame-inset) * 2) - (var(--panel-edge-radius) * 2) - 8px);
     visibility: visible;
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    pointer-events: auto;
     transition:
-        opacity 240ms var(--ease-quickshell) 40ms,
-        transform 300ms var(--ease-quickshell) 40ms,
+        opacity 260ms var(--ease-quickshell) 40ms,
+        transform 360ms var(--ease-bounce) 40ms,
         visibility 0s 0s;
 }
 
 .panel-inner {
     width: 100%;
     max-width: 610px;
-    padding: clamp(24px, 4vh, 44px) 9%;
+    padding: 24px 26px;
 }
 
 .section-kicker {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-right: 40px;
     color: var(--muted);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .section-kicker span {
     color: var(--red);
-}
-
-.panel-inner h1,
-.panel-inner h2,
-.booking-modal h2 {
-    font-size: clamp(44px, 5vw, 68px);
-    line-height: 0.98;
-    letter-spacing: -3.2px;
+    font-weight: 800;
 }
 
 .panel-lead {
-    max-width: 420px;
-    margin-top: 16px;
+    max-width: 400px;
     color: var(--muted);
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.panel-lead-title {
+    margin-top: 0;
+    padding-right: 38px;
+    color: var(--ink);
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
 }
 
 .booking-form {
     position: relative;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 8px;
-    margin-top: 27px;
+    margin-top: 16px;
     overflow: visible;
+}
+
+#destinationField {
+    order: 1;
+    border-color: rgba(223, 48, 56, 0.28);
+    background: var(--white);
+}
+
+#pickupField {
+    order: 3;
 }
 
 .location-field {
     position: relative;
-    min-height: 72px;
+    min-height: 60px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    padding: 9px 16px;
+    column-gap: 12px;
+    row-gap: 0;
+    padding: 8px 14px;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 10px;
     background: var(--white);
+    box-shadow: 0 2px 6px rgba(25, 26, 24, 0.03);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 .location-field.suggestions-open {
     z-index: 8;
+    border-color: rgba(25, 26, 24, 0.24);
 }
 
 .location-field:focus-within {
-    border-color: #7c7d76;
-    box-shadow: 0 0 0 3px rgba(67, 133, 93, 0.12);
+    border-color: rgba(25, 26, 24, 0.35);
+    box-shadow: 0 0 0 3px rgba(0, 136, 70, 0.14);
+}
+
+#destinationField:focus-within {
+    border-color: rgba(223, 48, 56, 0.55);
+    box-shadow: 0 0 0 3px rgba(223, 48, 56, 0.14);
 }
 
 .location-icon {
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     display: grid;
     place-items: center;
-    flex: 0 0 40px;
+    flex: 0 0 34px;
+    border-radius: 10px;
 }
 
-.location-icon svg,
+.destination-icon {
+    color: #fff;
+    background: var(--red);
+    box-shadow: 0 3px 10px rgba(223, 48, 56, 0.28);
+}
+
+.pickup-icon {
+    color: var(--green);
+    background: rgba(0, 136, 70, 0.12);
+}
+
 .location-icon iconify-icon {
-    width: 31px;
-    height: 31px;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
 }
 
 .field-copy {
@@ -672,34 +784,50 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
 }
 
 .field-copy label {
     color: var(--muted);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
+#destinationField .field-copy label {
+    color: var(--red);
+}
+
+#destinationField input {
+    font-weight: 700;
+}
+
 .location-suggestions {
-    position: absolute;
-    z-index: 15;
-    top: calc(100% + 6px);
-    right: 0;
-    left: 0;
-    display: none;
-    max-height: 220px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 5px;
-    border: 1px solid rgba(25, 26, 24, 0.12);
-    border-radius: 7px;
-    background: white;
-    box-shadow: 0 14px 32px rgba(25, 26, 24, 0.18);
+    position: relative;
+    flex: 1 0 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 0;
+    margin-top: 0;
+    padding: 0;
+    border-top: 0 solid rgba(25, 26, 24, 0.08);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px) scaleY(0.95);
+    transform-origin: top center;
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
+    transition:
+        max-height 360ms var(--ease-bounce),
+        margin-top 320ms var(--ease-bounce),
+        padding 320ms var(--ease-bounce),
+        border-top-width 200ms ease,
+        opacity 200ms ease,
+        transform 360ms var(--ease-bounce);
 }
 
 .location-suggestions::-webkit-scrollbar {
@@ -724,32 +852,42 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 }
 
 .location-suggestions.open {
-    display: grid;
-    animation: suggestion-arrive 150ms var(--ease-quickshell) both;
+    max-height: 176px;
+    margin-top: 10px;
+    padding: 8px 0 2px;
+    border-top-width: 1px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scaleY(1);
 }
 
 .location-suggestion {
-    min-height: 52px;
+    min-height: 44px;
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 7px 10px;
+    gap: 10px;
+    padding: 6px 8px;
     border: 0;
-    border-radius: 4px;
+    border-radius: 8px;
     color: var(--ink);
     background: transparent;
     text-align: left;
+    transition: background-color 140ms ease, transform 180ms var(--ease-bounce);
 }
 
 .location-suggestion:hover,
 .location-suggestion:focus-visible {
     outline: 0;
-    background: #ece8de;
+    background: var(--paper);
+    transform: translateX(2px);
 }
 
 .location-suggestion > iconify-icon {
-    width: 22px;
-    height: 22px;
+    width: 17px;
+    height: 17px;
+    font-size: 17px;
     color: var(--red);
 }
 
@@ -757,13 +895,13 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 1px;
 }
 
 .suggestion-copy strong {
     overflow: hidden;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -771,24 +909,12 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 .suggestion-copy small,
 .suggestion-empty {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 10.5px;
 }
 
 .suggestion-empty {
-    padding: 12px 10px;
+    padding: 10px 8px;
     line-height: 1.4;
-}
-
-@keyframes suggestion-arrive {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .field-copy input {
@@ -798,19 +924,20 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     color: var(--ink);
     background: transparent;
     font-size: 14px;
-    font-weight: 650;
+    font-weight: 600;
 }
 
 .field-copy input::placeholder {
-    color: #84867f;
+    color: #8b8d87;
     font-weight: 500;
 }
 
 .swap-button {
-    position: absolute;
-    z-index: 2;
-    top: 55px;
-    right: 13px;
+    order: 2;
+    position: relative;
+    z-index: 9;
+    align-self: flex-end;
+    margin: -21px 12px -21px 0;
     width: 34px;
     height: 34px;
     display: grid;
@@ -819,53 +946,64 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     border-radius: 50%;
     color: var(--ink);
     background: white;
-    transition: transform 180ms var(--ease-quickshell);
+    box-shadow: 0 2px 8px rgba(25, 26, 24, 0.1);
+    transition: transform 240ms var(--ease-bounce), background-color 160ms ease;
 }
 
 .swap-button:hover {
-    transform: rotate(180deg);
+    transform: scale(1.08);
 }
 
-.swap-button svg,
+.swap-button:active {
+    transform: scale(0.92);
+}
+
 .swap-button iconify-icon {
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
 }
 
 .primary-button {
-    height: 60px;
+    order: 4;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 4px;
-    padding: 0 20px;
+    margin-top: 2px;
+    padding: 0 18px;
     border: 0;
-    border-radius: 5px;
+    border-radius: 10px;
     color: white;
     background: var(--red);
-    box-shadow: 0 12px 26px rgba(223, 48, 56, 0.2);
+    box-shadow: 0 10px 22px rgba(223, 48, 56, 0.22);
     font-size: 14px;
-    font-weight: 750;
-    transition: background-color 180ms var(--ease-quickshell), transform 180ms var(--ease-quickshell);
+    font-weight: 700;
+    transition: background-color 180ms var(--ease-quickshell), transform 220ms var(--ease-bounce);
 }
 
 .primary-button:hover {
     background: #c62831;
-    transform: translateY(-1px);
+    transform: translateY(-1px) scale(1.005);
 }
 
-.primary-button svg,
+.primary-button:active {
+    transform: scale(0.985);
+}
+
 .primary-button iconify-icon {
-    width: 22px;
-    height: 22px;
+    width: 19px;
+    height: 19px;
+    font-size: 19px;
 }
 
 .fare-note,
 .small-note {
-    margin-top: 15px;
+    margin-top: 12px;
     color: var(--muted);
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
 }
 
 .route-summary {
@@ -874,14 +1012,27 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     gap: 11px;
     margin-top: 12px;
     padding: 11px 13px;
-    border: 1px solid rgba(67, 133, 93, 0.25);
-    border-radius: 6px;
-    background: #eaf1ea;
-    animation: suggestion-arrive 180ms var(--ease-quickshell) both;
+    border: 1px solid rgba(0, 136, 70, 0.22);
+    border-radius: 10px;
+    background: #eaf4ee;
+    transform-origin: top center;
+    animation: route-expand-bounce 400ms var(--ease-bounce) both;
 }
 
 .route-summary[hidden] {
     display: none;
+}
+
+@keyframes route-expand-bounce {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .route-summary-icon,
@@ -891,17 +1042,24 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     place-items: center;
 }
 
-.route-summary-icon,
-.route-summary-icon iconify-icon {
-    width: 25px;
-    height: 25px;
+.route-summary-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(0, 136, 70, 0.12);
     color: var(--green);
 }
 
-.route-summary-arrow,
+.route-summary-icon iconify-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
 .route-summary-arrow iconify-icon {
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
     color: var(--muted);
 }
 
@@ -910,23 +1068,24 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 
 .route-summary-copy small {
     color: var(--green);
-    font-size: 9px;
-    font-weight: 750;
+    font-size: 10px;
+    font-weight: 700;
 }
 
 .route-summary-copy strong {
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .route-summary-copy > span {
     overflow: hidden;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -943,46 +1102,49 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 
 .ride-card {
     display: grid;
-    grid-template-columns: 102px 1fr auto;
+    grid-template-columns: 72px 1fr auto;
     align-items: center;
-    gap: 13px;
-    margin-top: 26px;
-    padding: 10px 16px 10px 10px;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 12px 16px 12px 12px;
     border: 1px solid var(--line);
-    border-radius: 7px;
-    background: white;
+    border-radius: 12px;
+    background: var(--white);
 }
 
 .ride-art {
-    width: 102px;
-    height: 88px;
+    width: 72px;
+    height: 64px;
     display: grid;
     place-items: center;
-    border-radius: 5px;
-    background: #eeeae0;
+    border-radius: 12px;
+    background: var(--paper);
 }
 
-.ride-art svg {
-    width: 88px;
-    height: 62px;
+.moto-art {
+    width: 46px;
+    height: 34px;
+    display: block;
+    object-fit: contain;
 }
 
 .ride-copy,
 .ride-price {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
 }
 
 .ride-copy strong,
 .ride-price strong {
     font-size: 15px;
+    font-weight: 700;
 }
 
 .ride-copy small,
 .ride-price small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .ride-price {
@@ -993,145 +1155,141 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     display: flex;
     align-items: center;
     gap: 11px;
-    margin-top: 14px;
-    padding: 13px;
-    border-radius: 6px;
-    background: #eaf1ea;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #eaf4ee;
 }
 
 .detail-icon {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    border-radius: 9px;
+    color: var(--green);
+    background: rgba(0, 136, 70, 0.12);
 }
 
-.detail-icon svg,
 .detail-icon iconify-icon {
-    width: 34px;
-    height: 34px;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
 }
 
 .detail-note p {
-    color: #415044;
-    font-size: 11px;
+    color: #2f4537;
+    font-size: 12px;
+    font-weight: 500;
     line-height: 1.4;
 }
 
 .coverage-card {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-top: 26px;
-    padding: 17px;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 14px;
     border: 1px solid var(--line);
-    border-radius: 7px;
-    background: white;
+    border-radius: 12px;
+    background: var(--white);
 }
 
 .coverage-art {
-    width: 66px;
-    height: 66px;
+    width: 54px;
+    height: 54px;
     display: grid;
     place-items: center;
-    flex: 0 0 66px;
-    border-radius: 50%;
-    background: #eaf1ea;
+    flex: 0 0 54px;
+    border-radius: 14px;
+    color: var(--green);
+    background: rgba(0, 136, 70, 0.12);
 }
 
-.coverage-art svg {
-    width: 50px;
-    height: 50px;
+.coverage-art iconify-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 26px;
 }
 
 .coverage-card > span:last-child {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
 }
 
 .coverage-card small {
     color: var(--green);
-    font-size: 8px;
-    font-weight: 800;
-    letter-spacing: 0.7px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
 }
 
 .coverage-card strong {
     font-size: 15px;
+    font-weight: 700;
 }
 
 .coverage-card > span:last-child > span {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.4;
 }
 
 .safety-list {
     display: grid;
     gap: 8px;
-    margin-top: 25px;
+    margin-top: 16px;
 }
 
 .safety-list article {
-    min-height: 72px;
+    min-height: 62px;
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 8px 12px;
+    gap: 12px;
+    padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: 6px;
-    background: white;
+    border-radius: 10px;
+    background: var(--white);
 }
 
-.safety-illustration,
-.safety-illustration svg {
-    width: 52px;
-    height: 52px;
-    flex: 0 0 52px;
+.safety-illustration {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    border-radius: 11px;
+    color: var(--ink);
+    background: var(--paper);
 }
 
 .safety-illustration iconify-icon {
-    width: 52px;
-    height: 52px;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
 }
 
 .safety-list article > span:last-child {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
 }
 
 .safety-list strong {
     font-size: 13px;
+    font-weight: 700;
 }
 
 .safety-list small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.35;
 }
 
 .slide-count {
-    position: fixed;
-    z-index: 20;
-    top: 108px;
-    right: 40px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #585953;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.slide-count span:first-child {
-    color: var(--ink);
-}
-
-.slide-count i {
-    width: 34px;
-    height: 1px;
-    background: #676862;
+    display: none;
 }
 
 .toast {
@@ -1141,15 +1299,15 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     bottom: 24px;
     max-width: calc(100% - 32px);
     padding: 12px 17px;
-    border-radius: 5px;
+    border-radius: 8px;
     color: white;
     background: var(--ink);
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
     font-size: 12px;
-    font-weight: 650;
+    font-weight: 600;
     opacity: 0;
     transform: translate(-50%, 14px);
-    transition: opacity 200ms var(--ease-quickshell), transform 220ms var(--ease-quickshell);
+    transition: opacity 200ms var(--ease-quickshell), transform 260ms var(--ease-bounce);
     pointer-events: none;
 }
 
@@ -1179,17 +1337,18 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 
 .booking-modal {
     position: relative;
-    width: min(430px, 100%);
-    padding: 36px;
-    border-radius: 9px;
+    width: min(420px, 100%);
+    padding: 30px;
+    border: 1px solid rgba(25, 26, 24, 0.1);
+    border-radius: 16px;
     background: var(--paper);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
-    transform: translateY(10px);
-    transition: transform 220ms var(--ease-quickshell);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    transform: translateY(12px) scale(0.96);
+    transition: transform 280ms var(--ease-bounce);
 }
 
 .modal-backdrop.show .booking-modal {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
 }
 
 .modal-close {
@@ -1205,21 +1364,25 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     font-size: 24px;
 }
 
-.modal-art,
-.modal-art svg {
-    width: 58px;
-    height: 58px;
-    display: block;
-    margin-bottom: 19px;
+.modal-art {
+    width: 60px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    background: var(--white);
 }
 
 .booking-modal h2 {
-    font-size: 42px;
-    letter-spacing: -1.6px;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
 }
 
 .modal-route {
-    margin-top: 15px;
+    margin-top: 12px;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.5;
@@ -1227,7 +1390,7 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 }
 
 .modal-disclaimer {
-    margin-top: 11px;
+    margin-top: 10px;
     color: #7c5447;
     font-size: 11px;
     line-height: 1.45;
@@ -1235,10 +1398,10 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 
 .modal-button {
     width: 100%;
-    height: 50px;
-    margin-top: 22px;
+    height: 48px;
+    margin-top: 20px;
     border: 0;
-    border-radius: 5px;
+    border-radius: 10px;
     color: white;
     background: var(--ink);
     font-size: 13px;
@@ -1247,18 +1410,12 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 
 @media (max-width: 980px) {
     .panel-stack {
-        width: min(400px, calc(100vw - var(--sidebar-width) - 190px));
-        min-width: 320px;
+        width: min(390px, calc(100vw - var(--sidebar-width) - 160px));
+        min-width: 310px;
     }
 
     .panel-inner {
-        padding-right: 7%;
-        padding-left: 7%;
-    }
-
-    .panel-inner h1,
-    .panel-inner h2 {
-        font-size: 52px;
+        padding: 22px 22px;
     }
 }
 
@@ -1266,7 +1423,6 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     :root {
         --frame-inset: 8px;
         --panel-edge-radius: 20px;
-        --panel-inset-y: clamp(68px, 11vh, 96px);
         --sidebar-width: 62px;
     }
 
@@ -1290,7 +1446,6 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 
     .brand-name {
         font-size: 11px;
-        letter-spacing: -0.2px;
     }
 
     .section-nav {
@@ -1303,8 +1458,9 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     }
 
     .nav-icon iconify-icon {
-        width: 20px;
-        height: 20px;
+        width: 19px;
+        height: 19px;
+        font-size: 19px;
     }
 
     .top-actions {
@@ -1319,8 +1475,9 @@ The panel transition duration is shared with SLIDE_MS in app.js.
 
     .help-button iconify-icon,
     .profile-button iconify-icon {
-        width: 24px;
-        height: 24px;
+        width: 19px;
+        height: 19px;
+        font-size: 19px;
     }
 
     .experience {
@@ -1333,56 +1490,55 @@ The panel transition duration is shared with SLIDE_MS in app.js.
         top: 10px;
         right: 10px;
         gap: 6px;
-        padding: 6px 9px 6px 6px;
+        padding: 6px 10px 6px 6px;
     }
 
     .area-symbol {
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .area-symbol iconify-icon {
+        width: 15px;
+        height: 15px;
+        font-size: 15px;
     }
 
     .map-hint {
         right: 10px;
-        bottom: 10px;
-        font-size: 9px;
+        bottom: 14px;
+        font-size: 10px;
     }
 
     .panel-stack {
-        position: fixed;
-        top: var(--panel-inset-y);
-        bottom: var(--panel-inset-y);
-        left: calc(var(--sidebar-width) - 1px);
+        margin-left: calc(var(--sidebar-width) - 1px);
         width: calc(100vw - var(--sidebar-width) - var(--frame-inset) - 8px);
         min-width: 0;
-        margin: 0;
     }
 
-    .content-panel {
-        align-items: flex-start;
-        overflow-y: auto;
-        overscroll-behavior: contain;
+    .panel-hide-button {
+        top: 14px;
+        right: 14px;
+        width: 30px;
+        height: 30px;
     }
 
     .panel-inner {
         max-width: none;
-        margin: 0;
-        padding: 20px 14px;
-    }
-
-    .panel-inner h1,
-    .panel-inner h2 {
-        font-size: clamp(30px, 8vw, 40px);
-        letter-spacing: -1.5px;
+        padding: 18px 16px;
     }
 
     .section-kicker {
-        margin-bottom: 10px;
-        font-size: 9px;
+        margin-bottom: 6px;
+        font-size: 10px;
     }
 
     .panel-lead {
-        margin-top: 9px;
-        font-size: 12px;
+        font-size: 12.5px;
+    }
+
+    .panel-lead-title {
+        font-size: 14px;
     }
 
     .booking-form,
@@ -1397,35 +1553,35 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     }
 
     .location-field {
-        min-height: 60px;
-        gap: 8px;
-        padding: 7px 9px;
+        min-height: 54px;
+        column-gap: 10px;
+        padding: 7px 10px;
     }
 
     .location-icon {
-        width: 32px;
-        height: 32px;
-        flex-basis: 32px;
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
     }
 
     .location-icon iconify-icon {
-        width: 24px;
-        height: 24px;
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
     }
 
     .field-copy input {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .swap-button {
-        top: 43px;
-        right: 8px;
+        margin: -20px 8px -20px 0;
         width: 30px;
         height: 30px;
     }
 
     .primary-button {
-        height: 48px;
+        height: 46px;
         margin-top: 0;
         padding: 0 14px;
     }
@@ -1433,7 +1589,7 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     .fare-note,
     .small-note {
         margin-top: 10px;
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .route-summary {
@@ -1445,10 +1601,6 @@ The panel transition duration is shared with SLIDE_MS in app.js.
         top: 70px;
         right: 2px;
         bottom: 8px;
-    }
-
-    .slide-count {
-        display: none;
     }
 }
 
@@ -1477,12 +1629,7 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     }
 
     .panel-inner {
-        padding: 18px 12px;
-    }
-
-    .panel-inner h1,
-    .panel-inner h2 {
-        font-size: 30px;
+        padding: 16px 12px;
     }
 
     .top-actions {
@@ -1490,11 +1637,15 @@ The panel transition duration is shared with SLIDE_MS in app.js.
     }
 }
 
-@media (max-width: 680px) and (max-height: 500px) {
-    :root {
-        --panel-inset-y: 44px;
+@media (max-height: 559px) {
+    .content-panel.active {
+        max-height: calc(100vh - (var(--frame-inset) * 2) - 44px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
+}
 
+@media (max-width: 680px) and (max-height: 500px) {
     .topbar {
         padding: 8px 4px;
         gap: 8px;
