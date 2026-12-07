@@ -1,35 +1,68 @@
-# RydeMe_Project
 <div align="center">
-  <img src="Screenshot 2026-11-23 152523.png" width="850" alt="Ryde Me Poster">
+  <img src="Screenshot%202026-11-23%20152523.png" width="850" alt="Ryde Me poster">
+
+  # Ryde Me
+
+  **Your ride. Your route. Your community.**
+
+  A community-driven ride-hailing platform for convenient, accessible, and reliable everyday transportation.
+
+  ![Status](https://img.shields.io/badge/status-work%20in%20progress-yellow)
+  ![Contributions](https://img.shields.io/badge/contributions-welcome-brightgreen)
 </div>
 
-🛵 Ryde Me
-Your ride. Your route. Your community.
-Ryde Me is a community-driven ride-hailing platform inspired by services like Uber and Angkas, with the goal of making everyday transportation more convenient, accessible, and reliable.
-</div>📌 About the Project
-Ryde Me aims to connect passengers and drivers through a modern, user-friendly platform designed to simplify getting from one place to another. The project is being built from the ground up, with a focus on convenience, usability, and a smoother ride-booking experience.
+---
 
-This repository is a space for development, experimentation, collaboration, and future improvements as the idea grows into a working platform.
-🎯 Project Goals
-- 🚗 Make booking rides simple and convenient.
-- 📱 Build an accessible and intuitive user experience.
-- 🤝 Connect passengers and drivers through one platform.
-- 🧩 Explore and develop features that improve the ride-hailing experience.
-- 🌱 Grow the project through collaboration and open contributions.
-🛠️ Contributing
-Ryde Me welcomes developers, designers, students, and curious builders who want to help shape the project.
+## About
 
-You can contribute by:
-- 💻 Improving or building features
-- 🎨 Suggesting UI/UX improvements
-- 🐛 Reporting bugs and issues
-- 💡 Sharing ideas and feature proposals
-- 📖 Improving documentation
-Whether you're contributing a small fix or proposing a new idea, your help is appreciated.
-🚧 Project Status
-Ryde Me is currently a work in progress. Features, design, architecture, and plans may evolve as development continues. Please check the repository issues and project discussions for current tasks and updates.
-💬 Join the Journey
-Have an idea, want to contribute, or interested in building with us? Feel free to open an issue, start a discussion, or submit a pull request.
+Ryde Me is a ride-hailing platform inspired by services like Uber and Angkas. It connects passengers and drivers through a modern, user-friendly experience that makes getting from one place to another simpler.
+
+The project is being built from the ground up, with a focus on convenience, usability, and a smooth ride-booking flow. This repository is the home for development, experimentation, and collaboration as the idea grows into a working platform.
+
+## Goals
+
+- Make booking rides simple and convenient
+- Build an accessible and intuitive user experience
+- Connect passengers and drivers through a single platform
+- Explore features that improve the ride-hailing experience
+- Grow the project through collaboration and open contributions
+
+## Status
+
+Ryde Me is a work in progress. Features, design, and architecture may change as development continues. See the [Issues](../../issues) and [Discussions](../../discussions) tabs for current tasks and updates.
+
+## Getting Started
+
+> Setup instructions will be added as the project takes shape.
+
+<!-- Suggested: prerequisites, installation, and how to run locally -->
+
+## Contributing
+
+Developers, designers, students, and curious builders are welcome to help shape Ryde Me. You can contribute by:
+
+- Building or improving features
+- Suggesting UI/UX improvements
+- Reporting bugs
+- Proposing ideas and features
+- Improving documentation
+
+To get started:
+
+1. Fork the repository
+2. Create a branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m "Add your feature"`)
+4. Push to your branch (`git push origin feature/your-feature`)
+5. Open a pull request
+
+Not ready to code? Open an issue or start a discussion.
+
+## License
+
+Not yet specified. See [choosealicense.com](https://choosealicense.com) to pick one, then add a `LICENSE` file.
+
+---
+
 <div align="center">
-Built with ideas, driven by people, and moving one ride at a time.
+  <sub>Built with ideas, driven by people, and moving one ride at a time.</sub>
 </div>
