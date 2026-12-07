@@ -66,3 +66,15 @@ Not yet specified. See [choosealicense.com](https://choosealicense.com) to pick 
 <div align="center">
   <sub>Built with ideas, driven by people, and moving one ride at a time.</sub>
 </div>
+
+## Habal2 canary
+
+Open `index.html` with VS Code Live Server. Cebu City is the documented service area; this canary does not claim neighborhood-level or wider Metro Cebu coverage.
+
+The canary is Habal2-only. It uses Leaflet with OpenStreetMap tiles (internet required, no Mapbox token) and starts centered on Cebu City. Pickup and destination suggestions come from a small hardcoded set of Cebu City demo places; a production stop inventory requires backend integration. Either endpoint can also be pinned directly on the map; free-typed addresses are not geocoded.
+
+The icon-only navigation sits in a rounded left dock that joins the section panel; panels slide horizontally from behind the dock over the map. Destination is the first location field; its suggestion list has a fixed maximum height and scrolls independently. The slim custom scrollbar overlays the viewport, fades when idle, and does not reserve page width.
+
+When both endpoints are selected, the canary requests an illustrative road route from OSRM's public driving service and animates the route on the map. Only the chosen coordinates are sent to that service. The route is not motorcycle navigation, does not verify ride availability or service coverage, has no live traffic data, and can be unavailable if the public service is down. It adds no walking legs or walking adjustments.
+
+Ride details, the ₱49 sample fare, and booking confirmation are demonstration-only; the form does not contact a driver. The page uses a system sans-serif font stack for readability, Iconify's Lucide set for interface icons, and a background-removed scooter image for the RydeMe brand mark and favicon. Other custom illustrations are inline SVG. Iconify, Leaflet, OpenStreetMap tiles, and OSRM require an internet connection.
