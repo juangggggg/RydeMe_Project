@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f2ec">
+    <title>RydeMe — Habal2 rides in Cebu City</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="rydestyle.css">
+</head>
+<body>
+    <!--
+    by: vuieee
+
+    Description:
+    Single-page Habal2 canary with a Cebu City map and four sliding content panels.
+
+    Notes:
+    Cebu City is the documented service area. Stop data is not bundled, so this page
+    does not claim neighborhood-level or wider coverage.
+    -->
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="RydeMe home">
+            <img class="brand-mark" src="favicon.png" alt="">
+            <span class="brand-name">Ryde<span>Me</span></span>
+        </a>
+
+        <!--
+        by: vuieee
+
+        Description:
+        The four controls select the ride, Habal2 details, community, and safety panels.
+
+        Notes:
+        Lucide icons come from Iconify; button labels remain available to assistive technology.
+        -->
+        <nav class="section-nav" aria-label="Section navigation">
+            <button class="nav-icon active" type="button" data-section="ride" aria-label="Ride" aria-current="true">
+                <iconify-icon icon="lucide:bike" aria-hidden="true"></iconify-icon>
+            </button>
+            <button class="nav-icon" type="button" data-section="habal2" aria-label="Habal2" aria-current="false">
+                <iconify-icon icon="lucide:hard-hat" aria-hidden="true"></iconify-icon>
+            </button>
+            <button class="nav-icon" type="button" data-section="community" aria-label="Community" aria-current="false">
+                <iconify-icon icon="lucide:users-round" aria-hidden="true"></iconify-icon>
+            </button>
+            <button class="nav-icon" type="button" data-section="safety" aria-label="Safety" aria-current="false">
+                <iconify-icon icon="lucide:shield-check" aria-hidden="true"></iconify-icon>
+            </button>
+        </nav>
+
+        <div class="top-actions">
+            <button class="help-button" id="helpButton" type="button" aria-label="Help">
+                <iconify-icon icon="lucide:circle-help" aria-hidden="true"></iconify-icon>
+                <span>Help</span>
+            </button>
+            <button class="profile-button" id="profileButton" type="button" aria-label="Open profile">
+                <iconify-icon icon="lucide:user-round" aria-hidden="true"></iconify-icon>
+            </button>
+        </div>
+    </header>
+
+    <main class="experience">
+        <!--
+        by: vuieee
+
+        Description:
+        The map is an interactive OpenStreetMap view; place suggestions and pins can set either endpoint.
+
+        Notes:
+        Demo place coordinates are hardcoded. OSRM supplies an illustrative driving route,
+        not motorcycle directions or live traffic.
+        -->
+        <div class="map-stage">
+            <div id="map" class="map-canvas" role="application" aria-label="Interactive map of Cebu City"></div>
+            <aside class="area-badge" aria-label="Service area: Cebu City">
+                <span class="area-symbol" aria-hidden="true">
+                    <iconify-icon icon="lucide:map"></iconify-icon>
+                </span>
+                <span><small>SERVICE AREA</small><strong>Cebu City</strong></span>
+            </aside>
+            <p class="map-hint">Search a place or tap the map to pin it</p>
+        </div>
+
+        <!--
+        by: vuieee
+
+        Description:
+        Section panel connects to the fixed sidebar and slides out horizontally over the map.
+
+        Notes:
+        This panel arrangement is the core canary interaction; section copy is static.
+        -->
+        <div class="panel-stack">
+            <!--
+            by: vuieee
+
+            Description:
+            Ride form collects pickup and destination and opens a local request preview.
+
+            Notes:
+            Demo locations are curated Cebu City places. Fare is sample text; no driver request is sent.
+            -->
+            <section class="content-panel active" data-panel="ride" aria-labelledby="rideTitle">
+                <div class="panel-inner">
+                    <p class="section-kicker"><span>01</span> Habal2 rides · Cebu City</p>
+                    <h1 id="rideTitle">Your city.<br>Your ride.</h1>
+                    <p class="panel-lead">Book a nearby motorcycle ride with a local rider.</p>
+
+                    <form id="bookingForm" class="booking-form">
+                        <div class="location-field" id="destinationField">
+                            <span class="location-icon destination-icon" aria-hidden="true"><iconify-icon icon="lucide:map-pin"></iconify-icon></span>
+                            <span class="field-copy">
+                                <label for="destination">Destination</label>
+                                <input id="destination" type="text" placeholder="Choose a place or pin on map" autocomplete="off" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="destinationSuggestions" aria-expanded="false" required>
+                            </span>
+                            <div class="location-suggestions" id="destinationSuggestions" role="listbox" aria-label="Destination suggestions"></div>
+                        </div>
+                        <div class="location-field" id="pickupField">
+                            <span class="location-icon pickup-icon" aria-hidden="true"><iconify-icon icon="lucide:locate-fixed"></iconify-icon></span>
+                            <span class="field-copy">
+                                <label for="pickup">Pickup</label>
+                                <input id="pickup" type="text" value="Cebu City, Philippines" autocomplete="off" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="pickupSuggestions" aria-expanded="false" required>
+                            </span>
+                            <div class="location-suggestions" id="pickupSuggestions" role="listbox" aria-label="Pickup suggestions"></div>
+                        </div>
+                        <button class="swap-button" id="swapButton" type="button" aria-label="Swap pickup and destination">
+                            <iconify-icon icon="lucide:arrow-left-right" aria-hidden="true"></iconify-icon>
+                        </button>
+                        <button class="primary-button" type="submit">
+                            <span>Review ride</span>
+                            <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon>
+                        </button>
+                    </form>
+                    <p class="fare-note">Habal2 · 1 passenger · sample fare from ₱49</p>
+                    <div class="route-summary" id="routeSummary" hidden aria-live="polite">
+                        <span class="route-summary-icon"><iconify-icon icon="lucide:route" aria-hidden="true"></iconify-icon></span>
+                        <span class="route-summary-copy"><small id="routeState">Road route preview</small><strong id="routeStats"></strong><span id="routeEndpoints"></span></span>
+                        <span class="route-summary-arrow"><iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon></span>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+            by: vuieee
+
+            Description:
+            Describes the single motorcycle-taxi service offered by this Habal2 canary.
+
+            Notes:
+            Fare, capacity, and rider details are demonstration content; there are no car
+            or public-transit options and no walking adjustment.
+            -->
+            <section class="content-panel" data-panel="habal2" aria-labelledby="habal2Title">
+                <div class="panel-inner">
+                    <p class="section-kicker"><span>02</span> One simple ride</p>
+                    <h2 id="habal2Title">Habal2,<br>made for Cebu.</h2>
+                    <p class="panel-lead">A direct two-wheel ride for getting across the city.</p>
+                    <article class="ride-card">
+                        <span class="ride-art" aria-hidden="true">
+                            <svg viewBox="0 0 120 82">
+                                <circle cx="25" cy="59" r="13" fill="#fff" stroke="#222" stroke-width="6"></circle>
+                                <circle cx="95" cy="59" r="13" fill="#fff" stroke="#222" stroke-width="6"></circle>
+                                <path d="M25 59h20l17-26h18l15 26M45 59l15-18h22M62 33l-8-13h15M77 33h15l5-14M36 51h46" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M39 45h28l9 8H34z" fill="#df3038"></path>
+                                <path d="M39 30a14 14 0 0 1 28 0v4H39z" fill="#d5a548"></path>
+                                <path d="M42 31h22" stroke="#fff" stroke-width="3" stroke-linecap="round"></path>
+                            </svg>
+                        </span>
+                        <span class="ride-copy"><strong>RydeMoto</strong><small>Motorcycle taxi · 1 passenger</small></span>
+                        <span class="ride-price"><strong>₱49</strong><small>sample fare</small></span>
+                    </article>
+                    <div class="detail-note">
+                        <span class="detail-icon" aria-hidden="true"><iconify-icon icon="lucide:shield-check"></iconify-icon></span>
+                        <p>Confirm your pickup and destination before reviewing your ride.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+            by: vuieee
+
+            Description:
+            Explains RydeMe's community focus and shows the declared service area.
+
+            Notes:
+            The reference README describes Cebu City; its backend stop dataset is not included
+            in the supplied archive, so this prototype does not claim exact stop coverage.
+            -->
+            <section class="content-panel" data-panel="community" aria-labelledby="communityTitle">
+                <div class="panel-inner">
+                    <p class="section-kicker"><span>03</span> Local by nature</p>
+                    <h2 id="communityTitle">Cebu moves<br>with you.</h2>
+                    <p class="panel-lead">A community-first Habal2 concept for everyday trips around Cebu City.</p>
+                    <div class="coverage-card">
+                        <span class="coverage-art" aria-hidden="true">
+                            <svg viewBox="0 0 64 64">
+                                <path d="M6 48h52M11 48V25l11-9 11 9v23M33 48V20l10-8 10 8v28" fill="#e4efe6" stroke="#43855d" stroke-width="3" stroke-linejoin="round"></path>
+                                <path d="M17 30h5v6h-5zM39 26h5v6h-5zM39 37h5v6h-5z" fill="#df3038"></path>
+                            </svg>
+                        </span>
+                        <span><small>DOCUMENTED SERVICE AREA</small><strong>Cebu City, Philippines</strong><span>Specific stop coverage requires backend confirmation.</span></span>
+                    </div>
+                    <p class="small-note">This canary keeps trips within the confirmed city scope; it does not imply island-wide or Metro Cebu service.</p>
+                </div>
+            </section>
+
+            <!--
+            by: vuieee
+
+            Description:
+            Shows intended rider-safety considerations for the Habal2 service.
+
+            Notes:
+            The list is informational only; verification and trip sharing are not connected.
+            -->
+            <section class="content-panel" data-panel="safety" aria-labelledby="safetyTitle">
+                <div class="panel-inner">
+                    <p class="section-kicker"><span>04</span> Ride with care</p>
+                    <h2 id="safetyTitle">A better ride<br>starts safe.</h2>
+                    <p class="panel-lead">Safety is part of every motorcycle trip, from pickup through arrival.</p>
+                    <div class="safety-list">
+                        <article>
+                            <span class="safety-illustration helmet-illustration" aria-hidden="true"><iconify-icon icon="lucide:hard-hat"></iconify-icon></span>
+                            <span><strong>Helmet-first</strong><small>Bring or request proper protective gear.</small></span>
+                        </article>
+                        <article>
+                            <span class="safety-illustration rider-illustration" aria-hidden="true"><iconify-icon icon="lucide:user-round-check"></iconify-icon></span>
+                            <span><strong>Know your rider</strong><small>Check rider and motorcycle details before boarding.</small></span>
+                        </article>
+                        <article>
+                            <span class="safety-illustration shield-illustration" aria-hidden="true"><iconify-icon icon="lucide:share-2"></iconify-icon></span>
+                            <span><strong>Share the trip</strong><small>Trip sharing is planned, not active in this demo.</small></span>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="slide-count" aria-label="Section position"><span id="currentNumber">01</span><i></i><span>04</span></div>
+    </main>
+
+    <div class="scrollbar-overlay" id="scrollbarOverlay" aria-hidden="true">
+        <span class="scrollbar-thumb"></span>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!--
+    by: vuieee
+
+    Description:
+    Displays a local preview of the requested Habal2 trip.
+
+    Notes:
+    This confirmation is not a real booking and does not dispatch a rider.
+    -->
+    <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+        <section class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Close preview">×</button>
+            <span class="modal-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#e5f0e9"></circle><path d="M15 34h8l7-12h11l9 15h3M23 37a5 5 0 1 0 10 0M42 37a5 5 0 1 0 10 0M28 22l-4-7h9M42 22h7l4-7" fill="none" stroke="#43855d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            <p class="section-kicker"><span>Canary preview</span> Habal2 ride</p>
+            <h2 id="modalTitle">Review your<br>ride details.</h2>
+            <p class="modal-route" id="modalRoute"></p>
+            <p class="modal-disclaimer">Demo only — no rider will be contacted.</p>
+            <button class="modal-button" id="modalButton" type="button">Back to map</button>
+        </section>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

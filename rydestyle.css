@@ -1,104 +1,1478 @@
-        /*
-        BY: Juan
-        
-        =============================== ATTENCION! ==================================
+/*
+by: vuieee
 
-        note: all features you will add should be compatible or useful in the future.
-        
-        This is the CSS part, Please put a comment on where you IMplemented.
-        
-        happy coding guys!
-        */
-        
+Description:
+Styles the Cebu City Habal2 canary, its custom illustrations, and sliding panels.
+
+Notes:
+Uses a native system sans-serif stack for legibility; no webfont download is required.
+*/
+:root {
+    --ink: #191a18;
+    --paper: #f5f2ec;
+    --white: #fff;
+    --red: #df3038;
+    --green: #43855d;
+    --muted: #777972;
+    --line: rgba(25, 26, 24, 0.13);
+    --dock-inset: 16px;
+    --dock-height: min(640px, calc(100vh - 32px));
+    --sidebar-width: 82px;
+    --slide-duration: 320ms;
+}
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.content-panel::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #252525;
+    overflow: hidden;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-.navbruh {
-    height: 57px;
-    width: 100%;
-    background: #252525;
+button,
+input {
+    font: inherit;
+}
 
-    display: flex;
+iconify-icon {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-
-    padding: 0 15px;
+    justify-content: center;
+    flex: 0 0 auto;
+    vertical-align: middle;
 }
 
-.letbar {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-
-    position: relative;
-}
-
-.menu-btn {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 27px;
+button {
     cursor: pointer;
 }
 
-.letbar h1 {
-    color: white;
-    font-size: 28px;
+/*
+by: vuieee
+
+Description:
+Builds the stable header with the scooter image mark and four section icon buttons.
+
+Notes:
+The same cleaned scooter image is used in the header and as the browser favicon.
+*/
+.topbar {
+    position: fixed;
+    z-index: 30;
+    top: var(--dock-inset);
+    left: var(--dock-inset);
+    width: var(--sidebar-width);
+    height: var(--dock-height);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 8px;
+    border: 1px solid rgba(25, 26, 24, 0.08);
+    border-right: 0;
+    border-radius: 24px 0 0 24px;
+    background: rgba(245, 242, 236, 0.97);
+    box-shadow: 0 14px 42px rgba(25, 26, 24, 0.13);
+    backdrop-filter: blur(18px);
 }
 
-.letbar h1 span {
-    color: red;
-}
-
-.MenuDrop {
-    display: none;
-
-    position: absolute;
-    top: 42px;
-    left: 0;
-
-    width: 180px;
-    background: #252525;
-    z-index: 100;
-}
-
-.MenuDrop a {
-    display: block;
-    padding: 15px;
-
-    color: white;
+.brand {
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink);
     text-decoration: none;
 }
 
-.MenuDrop a:hover {
-    background: #444;
-}
-
-.MenuDrop.show {
+.brand-mark {
+    width: 58px;
+    height: 42px;
     display: block;
+    flex: 0 0 auto;
+    object-fit: contain;
 }
 
-.mainLinks {
+.brand-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.brand-name span {
+    color: var(--red);
+}
+
+.scrollbar-overlay {
+    position: fixed;
+    z-index: 40;
+    top: 78px;
+    right: 3px;
+    bottom: 12px;
+    width: 5px;
+    border-radius: 5px;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    transition: opacity 180ms ease;
+}
+
+.scrollbar-overlay.is-visible {
+    background: rgba(25, 26, 24, 0.08);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 1px;
+    width: 3px;
+    min-height: 26px;
+    border-radius: 5px;
+    background: rgba(223, 48, 56, 0.68);
+    cursor: grab;
+}
+
+.scrollbar-overlay.is-dragging .scrollbar-thumb {
+    background: var(--red);
+    cursor: grabbing;
+}
+
+.scrollbar-overlay.is-visible:hover .scrollbar-thumb {
+    background: var(--red);
+}
+
+.section-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.nav-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 15px;
+    background: transparent;
+    transition: background-color 180ms ease;
+}
+
+.nav-icon:hover {
+    background: rgba(25, 26, 24, 0.07);
+}
+
+.nav-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.nav-icon iconify-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--ink);
+}
+
+.nav-icon.active {
+    background: var(--ink);
+    box-shadow: 0 5px 12px rgba(25, 26, 24, 0.13);
+}
+
+.nav-icon.active iconify-icon {
+    color: white;
+}
+
+.nav-icon.active .nav-bg {
+    fill: rgba(255, 255, 255, 0.12);
+}
+
+.nav-icon.active svg path,
+.nav-icon.active svg circle:not(.nav-bg) {
+    stroke: #fff;
+}
+
+.nav-icon.active .nav-bg {
+    stroke: none;
+}
+
+.nav-icon.active svg path[fill]:not([fill="none"]),
+.nav-icon.active svg circle[fill]:not([fill="none"]):not(.nav-bg) {
+    fill: #fff;
+}
+
+.top-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.help-button,
+.profile-button {
+    width: 42px;
+    height: 42px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    justify-content: center;
+    border: 0;
+    background: transparent;
 }
 
-.mainLinks a {
-    color: white;
-    text-decoration: none;
+.help-button {
+    padding: 0;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.help-button svg,
+.help-button iconify-icon {
+    width: 21px;
+    height: 21px;
+}
+
+.help-button span {
+    display: none;
+}
+
+.profile-button svg,
+.profile-button iconify-icon {
+    width: 30px;
+    height: 30px;
+}
+
+/*
+by: vuieee
+
+Description:
+Creates the stable interactive OSM map layer behind the sliding panel.
+
+Notes:
+The initial map coordinates are hardcoded to Cebu City; map clicks create a
+demonstration pin, not a geocoded destination.
+*/
+.experience {
+    position: relative;
+    height: 100vh;
+    padding: 0;
+}
+
+.map-stage {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    background: #e5e5dd;
+}
+
+.map-canvas {
+    position: absolute;
+    inset: 0;
+    background: #e5e5dd;
+}
+
+.map-canvas.map-unavailable {
+    background:
+        linear-gradient(30deg, transparent 48%, rgba(25, 26, 24, 0.06) 49% 51%, transparent 52%),
+        linear-gradient(120deg, #e8e8df, #dfe1d9);
+    background-size: 80px 80px, auto;
+}
+
+.map-canvas .leaflet-tile-pane {
+    filter: saturate(0.7) sepia(0.06);
+}
+
+.map-canvas .leaflet-control-attribution {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+}
+
+.map-canvas .leaflet-control-zoom {
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(25, 26, 24, 0.16);
+}
+
+.map-canvas .leaflet-control-zoom a {
+    color: var(--ink);
+}
+
+.map-canvas.pin-mode {
+    cursor: crosshair;
+}
+
+.map-motorcycle {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 3px solid white;
+    border-radius: 50% 50% 50% 7px;
+    background: var(--red);
+    box-shadow: 0 4px 12px rgba(25, 26, 24, 0.28);
+    transform: rotate(-45deg);
+}
+
+.map-motorcycle svg {
+    width: 30px;
+    height: 30px;
+    transform: rotate(45deg);
+}
+
+.map-motorcycle iconify-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.map-motorcycle path {
+    fill: none;
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.map-destination {
+    width: 36px;
+    height: 44px;
+}
+
+.map-destination svg {
+    width: 36px;
+    height: 44px;
+}
+
+.map-destination iconify-icon {
+    width: 36px;
+    height: 44px;
+    color: var(--red);
+    filter: drop-shadow(0 3px 4px rgba(25, 26, 24, 0.22));
+    animation: pin-arrive 260ms ease-out both;
+}
+
+.animated-road-route {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.animated-road-route.route-flow {
+    animation: route-dash 900ms linear infinite;
+}
+
+@keyframes route-dash {
+    to {
+        stroke-dashoffset: -34;
+    }
+}
+
+@keyframes pin-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.86);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.area-badge {
+    position: absolute;
+    z-index: 500;
+    top: 24px;
+    right: 28px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 16px 10px 10px;
+    border: 1px solid rgba(25, 26, 24, 0.08);
+    border-radius: 40px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 10px 28px rgba(25, 26, 24, 0.12);
+}
+
+.area-symbol {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8f1e9;
+}
+
+.area-symbol svg,
+.area-symbol iconify-icon {
+    width: 27px;
+    height: 27px;
+}
+
+.area-badge > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.area-badge small {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.area-badge strong {
+    font-size: 13px;
+}
+
+.map-hint {
+    position: absolute;
+    z-index: 500;
+    right: 28px;
+    bottom: 25px;
+    padding: 10px 14px;
+    border-radius: 24px;
+    color: #555;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 5px 16px rgba(25, 26, 24, 0.1);
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 600;
+    pointer-events: none;
 }
 
-.mainLinks a:hover {
-    color: red;
+/*
+by: vuieee
+
+Description:
+Joins the rounded section panel to the taskbar and slides it out from behind the rail.
+
+Notes:
+The panel transition duration is shared with SLIDE_MS in app.js.
+*/
+.panel-stack {
+    position: absolute;
+    z-index: 10;
+    top: var(--dock-inset);
+    bottom: auto;
+    left: calc(var(--dock-inset) + var(--sidebar-width));
+    width: min(480px, 42vw);
+    min-width: 380px;
+    height: var(--dock-height);
+    overflow: hidden;
+    border: 1px solid rgba(25, 26, 24, 0.08);
+    border-left: 0;
+    border-radius: 0 24px 24px 0;
+    background: rgba(245, 242, 236, 0.97);
+    box-shadow: 0 14px 42px rgba(25, 26, 24, 0.13);
+    transform-origin: left center;
+    transition: transform var(--slide-duration) cubic-bezier(0.2, 0.7, 0.2, 1), opacity 180ms ease;
+    backdrop-filter: blur(18px);
+}
+
+.panel-stack.is-sliding-out {
+    opacity: 0;
+    transform: translateX(-104%);
+    pointer-events: none;
+}
+
+.content-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-10px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    transition: opacity 180ms ease, transform 220ms ease, visibility 0s 220ms;
+}
+
+.content-panel.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 80ms;
+}
+
+.panel-inner {
+    width: 100%;
+    max-width: 610px;
+    padding: 52px 9%;
+}
+
+.section-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.section-kicker span {
+    color: var(--red);
+}
+
+.panel-inner h1,
+.panel-inner h2,
+.booking-modal h2 {
+    font-size: clamp(44px, 5vw, 68px);
+    line-height: 0.98;
+    letter-spacing: -3.2px;
+}
+
+.panel-lead {
+    max-width: 420px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.booking-form {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    margin-top: 27px;
+    overflow: visible;
+}
+
+.location-field {
+    position: relative;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--white);
+}
+
+.location-field.suggestions-open {
+    z-index: 8;
+}
+
+.location-field:focus-within {
+    border-color: #9c9b95;
+    box-shadow: 0 0 0 3px rgba(67, 133, 93, 0.08);
+}
+
+.location-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+}
+
+.location-icon svg,
+.location-icon iconify-icon {
+    width: 31px;
+    height: 31px;
+}
+
+.field-copy {
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field-copy label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.location-suggestions {
+    position: absolute;
+    z-index: 15;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    display: none;
+    max-height: 220px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 5px;
+    border: 1px solid rgba(25, 26, 24, 0.1);
+    border-radius: 7px;
+    background: white;
+    box-shadow: 0 14px 32px rgba(25, 26, 24, 0.16);
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.location-suggestions::-webkit-scrollbar {
+    width: 4px;
+}
+
+.location-suggestions::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.location-suggestions::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: transparent;
+}
+
+.location-suggestions:hover {
+    scrollbar-color: rgba(223, 48, 56, 0.5) transparent;
+}
+
+.location-suggestions:hover::-webkit-scrollbar-thumb {
+    background: rgba(223, 48, 56, 0.5);
+}
+
+.location-suggestions.open {
+    display: grid;
+    animation: suggestion-arrive 130ms ease-out both;
+}
+
+.location-suggestion {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 4px;
+    color: var(--ink);
+    background: transparent;
+    text-align: left;
+}
+
+.location-suggestion:hover,
+.location-suggestion:focus-visible {
+    outline: 0;
+    background: #f3f1eb;
+}
+
+.location-suggestion > iconify-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--red);
+}
+
+.suggestion-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.suggestion-copy strong {
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.suggestion-copy small,
+.suggestion-empty {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.suggestion-empty {
+    padding: 12px 10px;
+    line-height: 1.4;
+}
+
+@keyframes suggestion-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.field-copy input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    color: var(--ink);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.field-copy input::placeholder {
+    color: #92938c;
+    font-weight: 500;
+}
+
+.swap-button {
+    position: absolute;
+    z-index: 2;
+    top: 55px;
+    right: 13px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    background: white;
+}
+
+.swap-button svg,
+.swap-button iconify-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.primary-button {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 5px;
+    color: white;
+    background: var(--red);
+    box-shadow: 0 12px 26px rgba(223, 48, 56, 0.16);
+    font-size: 14px;
+    font-weight: 750;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.primary-button:hover {
+    background: #c62831;
+    transform: translateY(-1px);
+}
+
+.primary-button svg,
+.primary-button iconify-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.fare-note,
+.small-note {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.route-summary {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 12px;
+    padding: 11px 13px;
+    border: 1px solid rgba(67, 133, 93, 0.2);
+    border-radius: 6px;
+    background: #eaf1ea;
+    animation: suggestion-arrive 160ms ease-out both;
+}
+
+.route-summary[hidden] {
+    display: none;
+}
+
+.route-summary-icon,
+.route-summary-arrow {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+}
+
+.route-summary-icon,
+.route-summary-icon iconify-icon {
+    width: 25px;
+    height: 25px;
+    color: var(--green);
+}
+
+.route-summary-arrow,
+.route-summary-arrow iconify-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--muted);
+}
+
+.route-summary-copy {
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.route-summary-copy small {
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.route-summary-copy strong {
+    font-size: 12px;
+}
+
+.route-summary-copy > span {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.route-summary.loading .route-summary-icon iconify-icon {
+    animation: route-spinner 900ms linear infinite;
+}
+
+@keyframes route-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ride-card {
+    display: grid;
+    grid-template-columns: 102px 1fr auto;
+    align-items: center;
+    gap: 13px;
+    margin-top: 26px;
+    padding: 10px 16px 10px 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: white;
+}
+
+.ride-art {
+    width: 102px;
+    height: 88px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    background: #f2f0e9;
+}
+
+.ride-art svg {
+    width: 88px;
+    height: 62px;
+}
+
+.ride-copy,
+.ride-price {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ride-copy strong,
+.ride-price strong {
+    font-size: 15px;
+}
+
+.ride-copy small,
+.ride-price small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.ride-price {
+    align-items: flex-end;
+}
+
+.detail-note {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 6px;
+    background: #eaf1ea;
+}
+
+.detail-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+}
+
+.detail-icon svg,
+.detail-icon iconify-icon {
+    width: 34px;
+    height: 34px;
+}
+
+.detail-note p {
+    color: #4a594d;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.coverage-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 26px;
+    padding: 17px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: white;
+}
+
+.coverage-art {
+    width: 66px;
+    height: 66px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 66px;
+    border-radius: 50%;
+    background: #eaf1ea;
+}
+
+.coverage-art svg {
+    width: 50px;
+    height: 50px;
+}
+
+.coverage-card > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.coverage-card small {
+    color: var(--green);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.coverage-card strong {
+    font-size: 15px;
+}
+
+.coverage-card > span:last-child > span {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.safety-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.safety-list article {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: white;
+}
+
+.safety-illustration,
+.safety-illustration svg {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+}
+
+.safety-illustration iconify-icon {
+    width: 52px;
+    height: 52px;
+}
+
+.safety-list article > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.safety-list strong {
+    font-size: 13px;
+}
+
+.safety-list small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.slide-count {
+    position: fixed;
+    z-index: 20;
+    top: 96px;
+    right: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #676862;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.slide-count span:first-child {
+    color: var(--ink);
+}
+
+.slide-count i {
+    width: 34px;
+    height: 1px;
+    background: #777972;
+}
+
+.toast {
+    position: fixed;
+    z-index: 60;
+    left: 50%;
+    bottom: 24px;
+    max-width: calc(100% - 32px);
+    padding: 12px 17px;
+    border-radius: 5px;
+    color: white;
+    background: var(--ink);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+    font-size: 12px;
+    font-weight: 650;
+    opacity: 0;
+    transform: translate(-50%, 14px);
+    transition: opacity 180ms ease, transform 180ms ease;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.modal-backdrop {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(20, 22, 20, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 180ms ease, visibility 0s 180ms;
+}
+
+.modal-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.booking-modal {
+    position: relative;
+    width: min(430px, 100%);
+    padding: 36px;
+    border-radius: 9px;
+    background: var(--paper);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
+    transform: translateY(10px);
+    transition: transform 180ms ease;
+}
+
+.modal-backdrop.show .booking-modal {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ink);
+    background: transparent;
+    font-size: 24px;
+}
+
+.modal-art,
+.modal-art svg {
+    width: 58px;
+    height: 58px;
+    display: block;
+    margin-bottom: 19px;
+}
+
+.booking-modal h2 {
+    font-size: 42px;
+    letter-spacing: -1.6px;
+}
+
+.modal-route {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.modal-disclaimer {
+    margin-top: 11px;
+    color: #8a6254;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.modal-button {
+    width: 100%;
+    height: 50px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 5px;
+    color: white;
+    background: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 980px) {
+    .panel-stack {
+        width: min(400px, calc(100vw - var(--sidebar-width) - 190px));
+        min-width: 320px;
+    }
+
+    .panel-inner {
+        padding-right: 7%;
+        padding-left: 7%;
+    }
+
+    .panel-inner h1,
+    .panel-inner h2 {
+        font-size: 52px;
+    }
+}
+
+@media (max-width: 680px) {
+    :root {
+        --dock-inset: 12px;
+        --dock-height: min(540px, 72vh);
+        --sidebar-width: 62px;
+    }
+
+    body {
+        overflow: hidden;
+    }
+
+    .topbar {
+        padding: 12px 4px;
+        gap: 14px;
+        box-shadow: 0 10px 42px rgba(25, 26, 24, 0.16);
+    }
+
+    .brand {
+        gap: 3px;
+    }
+
+    .brand-mark {
+        width: 52px;
+        height: 36px;
+    }
+
+    .brand-name {
+        font-size: 11px;
+        letter-spacing: -0.2px;
+    }
+
+    .section-nav {
+        gap: 8px;
+    }
+
+    .nav-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nav-icon iconify-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .top-actions {
+        gap: 7px;
+    }
+
+    .help-button,
+    .profile-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .help-button iconify-icon,
+    .profile-button iconify-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .experience {
+        height: 100vh;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .map-stage {
+        inset: 0;
+    }
+
+    .area-badge {
+        top: 10px;
+        right: 10px;
+        gap: 6px;
+        padding: 6px 9px 6px 6px;
+    }
+
+    .area-symbol {
+        width: 30px;
+        height: 30px;
+    }
+
+    .map-hint {
+        right: 10px;
+        bottom: 10px;
+        font-size: 9px;
+    }
+
+    .panel-stack {
+        position: fixed;
+        top: var(--dock-inset);
+        bottom: auto;
+        left: calc(var(--dock-inset) + var(--sidebar-width));
+        width: calc(100vw - var(--sidebar-width) - var(--dock-inset) - var(--dock-inset));
+        min-width: 0;
+        height: var(--dock-height);
+        margin: 0;
+        border-radius: 0 20px 20px 0;
+        box-shadow: 0 10px 42px rgba(25, 26, 24, 0.16);
+    }
+
+    .content-panel {
+        align-items: flex-start;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .panel-inner {
+        max-width: none;
+        margin: 0;
+        padding: 20px 14px;
+    }
+
+    .panel-inner h1,
+    .panel-inner h2 {
+        font-size: clamp(30px, 8vw, 40px);
+        letter-spacing: -1.5px;
+    }
+
+    .section-kicker {
+        margin-bottom: 10px;
+        font-size: 9px;
+    }
+
+    .panel-lead {
+        margin-top: 9px;
+        font-size: 12px;
+    }
+
+    .booking-form,
+    .ride-card,
+    .coverage-card,
+    .safety-list {
+        margin-top: 14px;
+    }
+
+    .booking-form {
+        gap: 7px;
+    }
+
+    .location-field {
+        min-height: 60px;
+        gap: 8px;
+        padding: 7px 9px;
+    }
+
+    .location-icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .location-icon iconify-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .field-copy input {
+        font-size: 12px;
+    }
+
+    .swap-button {
+        top: 43px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .primary-button {
+        height: 48px;
+        margin-top: 0;
+        padding: 0 14px;
+    }
+
+    .fare-note,
+    .small-note {
+        margin-top: 10px;
+        font-size: 10px;
+    }
+
+    .route-summary {
+        margin-top: 9px;
+        padding: 9px;
+    }
+
+    .scrollbar-overlay {
+        top: 70px;
+        right: 2px;
+        bottom: 8px;
+    }
+
+    .slide-count {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    :root {
+        --dock-inset: 8px;
+        --sidebar-width: 58px;
+    }
+
+    .brand-mark {
+        width: 48px;
+        height: 34px;
+    }
+
+    .brand-name {
+        font-size: 10px;
+    }
+
+    .nav-icon {
+        width: 32px;
+    }
+
+    .panel-stack {
+        left: calc(var(--dock-inset) + var(--sidebar-width));
+        width: calc(100vw - var(--sidebar-width) - var(--dock-inset) - var(--dock-inset));
+        border-radius: 0 18px 18px 0;
+    }
+
+    .panel-inner {
+        padding: 18px 12px;
+    }
+
+    .panel-inner h1,
+    .panel-inner h2 {
+        font-size: 30px;
+    }
+
+    .top-actions {
+        gap: 5px;
+    }
+}
+
+@media (max-width: 680px) and (max-height: 500px) {
+    :root {
+        --dock-height: min(540px, 72vh);
+    }
+
+    .topbar {
+        padding: 8px 4px;
+        gap: 8px;
+    }
+
+    .brand-mark {
+        width: 44px;
+        height: 31px;
+    }
+
+    .section-nav {
+        gap: 3px;
+        margin-top: 0;
+    }
+
+    .nav-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .top-actions {
+        gap: 5px;
+    }
+
+    .help-button,
+    .profile-button {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
